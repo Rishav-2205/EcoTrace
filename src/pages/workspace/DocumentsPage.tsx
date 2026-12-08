@@ -255,6 +255,7 @@ export function DocumentsPage() {
       queryClient.invalidateQueries({ queryKey: ['documents'] });
       queryClient.invalidateQueries({ queryKey: ['extractions'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard-overview'] });
+      queryClient.invalidateQueries({ queryKey: ['validation'] });
       setExpandedDocId(ext.documentId);
       setPageNumber(1);
       toast({
@@ -278,6 +279,7 @@ export function DocumentsPage() {
       queryClient.invalidateQueries({ queryKey: ['documents'] });
       queryClient.invalidateQueries({ queryKey: ['extractions'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard-overview'] });
+      queryClient.invalidateQueries({ queryKey: ['validation'] });
       if (expandedDocId === docId) setExpandedDocId(null);
       setDeleteTarget(null);
       toast({ title: 'Document deleted', variant: 'info' });
@@ -297,6 +299,7 @@ export function DocumentsPage() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['extractions'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard-overview'] });
+      queryClient.invalidateQueries({ queryKey: ['validation'] });
       toast({ title: 'Fact approved', variant: 'success' });
     },
   });
@@ -315,6 +318,7 @@ export function DocumentsPage() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['extractions'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard-overview'] });
+      queryClient.invalidateQueries({ queryKey: ['validation'] });
       setEditingFieldId(null);
       toast({ title: 'Fact updated', variant: 'success' });
     },
@@ -333,6 +337,7 @@ export function DocumentsPage() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['extractions'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard-overview'] });
+      queryClient.invalidateQueries({ queryKey: ['validation'] });
       toast({ title: 'Fact rejected', variant: 'info' });
     },
   });

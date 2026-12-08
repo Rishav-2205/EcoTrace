@@ -222,6 +222,36 @@ class RecommendationModel(Base):
     updated_at: Mapped[str] = mapped_column(String(64), default=utcnow_iso, nullable=False)
 
 
+class ValidationResultModel(Base):
+    __tablename__ = "validation_results"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    rule_key: Mapped[str] = mapped_column(String(255), nullable=False, unique=True, index=True)
+    product_id: Mapped[str] = mapped_column(
+        String(64), ForeignKey("products.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    component_name: Mapped[str] = mapped_column(String(120), nullable=False)
+    category: Mapped[str] = mapped_column(String(64), nullable=False)
+    finding_type: Mapped[str] = mapped_column(String(120), nullable=False)
+    field_name: Mapped[str] = mapped_column(String(120), nullable=False)
+    validation_status: Mapped[str] = mapped_column(String(32), nullable=False)
+    severity: Mapped[str] = mapped_column(String(24), default="WARNING", nullable=False)
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    explanation: Mapped[str] = mapped_column(Text, nullable=False)
+    current_value: Mapped[str | None] = mapped_column(Text, nullable=True)
+    competing_values_json: Mapped[str] = mapped_column(Text, default="[]", nullable=False)
+    evidence_refs_json: Mapped[str] = mapped_column(Text, default="[]", nullable=False)
+    resolution_status: Mapped[str] = mapped_column(String(24), default="OPEN", nullable=False)
+    resolved_value: Mapped[str | None] = mapped_column(Text, nullable=True)
+    resolved_by: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    resolved_at: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    resolution_note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    fingerprint: Mapped[str] = mapped_column(String(128), default="", nullable=False)
+    audit_history_json: Mapped[str] = mapped_column(Text, default="[]", nullable=False)
+    created_at: Mapped[str] = mapped_column(String(64), default=utcnow_iso, nullable=False)
+    updated_at: Mapped[str] = mapped_column(String(64), default=utcnow_iso, nullable=False)
+
+
 class WorkspaceSettingsModel(Base):
     __tablename__ = "workspace_settings"
 

@@ -3,7 +3,15 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
 from app.database import Base, SessionLocal, engine, ensure_schema_extensions
-from app.routers import assessments, dashboard, documents, extractions, products, settings as settings_router
+from app.routers import (
+    assessments,
+    dashboard,
+    documents,
+    extractions,
+    products,
+    settings as settings_router,
+    validation,
+)
 from app.seed import seed_initial_data
 
 
@@ -38,6 +46,7 @@ app.include_router(dashboard.router)
 app.include_router(products.router)
 app.include_router(documents.router)
 app.include_router(extractions.router)
+app.include_router(validation.router)
 app.include_router(assessments.router)
 app.include_router(settings_router.router)
 

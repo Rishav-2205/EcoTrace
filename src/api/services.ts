@@ -21,6 +21,8 @@ import type {
   ReportType,
   RiskFinding,
   ValidationFinding,
+  ValidationReport,
+  ValidationResultItem,
   WorkspaceSettings,
 } from '@/types/domain';
 
@@ -188,6 +190,23 @@ export const extractionsService = {
 };
 
 export const validationService = {
+  getReport: (productId = 'prod-aquapure-500') =>
+    apiClient.get<ValidationReport>(
+      `/api/v1/validation?product_id=${encodeURIComponent(productId)}`
+    ),
+  run: (productId = 'prod-aquapure-500') =>
+    apiClient.post<ValidationReport>(
+      `/api/v1/validation/run?product_id=${encodeURIComponent(productId)}`
+    ),
+  resolveResult: (
+    findingId: string,
+    payload: {
+      status?: 'OPEN' | 'RESOLVED';
+      selectedValue?: string;
+      selectedFieldId?: string;
+      justification?: string;
+    }
+  ) => apiClient.post<ValidationResultItem>(`/api/v1/validation/${findingId}/resolve`, payload),
   list: (productId?: string) => {
     if (isMock()) return mockProvider.getValidationFindings(productId);
     const query = productId ? `?product_id=${encodeURIComponent(productId)}` : '';

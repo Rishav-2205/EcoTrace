@@ -206,6 +206,92 @@ export interface ExtractionStatusSnapshot {
 
 export type ValidationSeverity = 'ERROR' | 'WARNING' | 'INFO' | 'PASSED';
 
+export type ValidationResultStatus =
+  | 'VALID'
+  | 'MISSING'
+  | 'INVALID'
+  | 'CONFLICT'
+  | 'EXPIRED'
+  | 'NEEDS_REVIEW';
+
+export interface ValidationCompetingValue {
+  value: string;
+  normalizedValue?: string | null;
+  unit?: string | null;
+  documentId: string;
+  documentName: string;
+  pageNumber: number;
+  sourceReference: string;
+  sourceSnippet: string;
+  fieldId?: string | null;
+  verificationStatus: string;
+}
+
+export interface ValidationEvidenceRef {
+  documentId: string;
+  documentName: string;
+  pageNumber: number;
+  sourceReference: string;
+  sourceSnippet: string;
+  fieldId?: string | null;
+  originalExtractedValue?: string | null;
+  verificationStatus?: string | null;
+}
+
+export interface ValidationAuditEntry {
+  action: string;
+  status: string;
+  resolvedValue?: string | null;
+  previousValue?: string | null;
+  note?: string | null;
+  actor: string;
+  timestamp: string;
+}
+
+export interface ValidationResultItem {
+  id: string;
+  ruleKey: string;
+  productId: string;
+  componentName: string;
+  category:
+    | 'MISSING_INFORMATION'
+    | 'INVALID_INFORMATION'
+    | 'CONFLICTING_INFORMATION'
+    | 'EVIDENCE_QUALITY';
+  findingType: string;
+  fieldName: string;
+  validationStatus: ValidationResultStatus;
+  severity: 'ERROR' | 'WARNING' | 'INFO';
+  title: string;
+  explanation: string;
+  currentValue?: string | null;
+  competingValues: ValidationCompetingValue[];
+  evidenceRefs: ValidationEvidenceRef[];
+  resolutionStatus: 'OPEN' | 'RESOLVED';
+  resolvedValue?: string | null;
+  resolvedBy?: string | null;
+  resolvedAt?: string | null;
+  resolutionNote?: string | null;
+  auditHistory: ValidationAuditEntry[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ValidationSummary {
+  productId: string;
+  productName: string;
+  totalFindings: number;
+  openIssuesCount: number;
+  resolvedCount: number;
+  statusCounts: Record<ValidationResultStatus, number>;
+  lastValidatedAt: string;
+}
+
+export interface ValidationReport {
+  summary: ValidationSummary;
+  findings: ValidationResultItem[];
+}
+
 export interface ValidationFinding {
   id: string;
   productId: string;

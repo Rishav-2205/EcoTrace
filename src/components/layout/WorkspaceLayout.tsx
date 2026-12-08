@@ -5,6 +5,7 @@ import {
   LayoutDashboard,
   Package,
   FileText,
+  ShieldCheck,
   ClipboardCheck,
   Lightbulb,
   Settings,
@@ -33,6 +34,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Overview', to: '/workspace', icon: LayoutDashboard, end: true },
   { label: 'Products', to: '/workspace/products', icon: Package },
   { label: 'Documents', to: '/workspace/documents', icon: FileText },
+  { label: 'Validation', to: '/workspace/validation', icon: ShieldCheck },
   { label: 'Assessment', to: '/workspace/assessment', icon: ClipboardCheck },
   { label: 'Recommendations', to: '/workspace/recommendations', icon: Lightbulb },
   { label: 'Settings', to: '/workspace/settings', icon: Settings },
@@ -56,6 +58,10 @@ function getRouteHeader(pathname: string): { title: string; subtitle: string } {
     '/workspace/documents': {
       title: 'Documents',
       subtitle: 'Upload packaging documents for automatic extraction',
+    },
+    '/workspace/validation': {
+      title: 'Validation',
+      subtitle: 'Identify missing, invalid, conflicting, and expired packaging data',
     },
     '/workspace/assessment': {
       title: 'Assessment',

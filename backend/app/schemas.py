@@ -281,3 +281,85 @@ class RecommendationSchema(CamelSchema):
 class RecommendationUpdatePayload(CamelSchema):
     status: str
     correctiveActionNote: str | None = None
+
+
+class ValidationCompetingValueSchema(CamelSchema):
+    value: str
+    normalizedValue: str | None = None
+    unit: str | None = None
+    documentId: str
+    documentName: str
+    pageNumber: int = 1
+    sourceReference: str = "Page 1"
+    sourceSnippet: str = ""
+    fieldId: str | None = None
+    verificationStatus: str = "PENDING_REVIEW"
+
+
+class ValidationEvidenceRefSchema(CamelSchema):
+    documentId: str
+    documentName: str
+    pageNumber: int = 1
+    sourceReference: str = "Page 1"
+    sourceSnippet: str = ""
+    fieldId: str | None = None
+    originalExtractedValue: str | None = None
+    verificationStatus: str | None = None
+
+
+class ValidationAuditEntrySchema(CamelSchema):
+    action: str
+    status: str
+    resolvedValue: str | None = None
+    previousValue: str | None = None
+    note: str | None = None
+    actor: str
+    timestamp: str
+
+
+class ValidationResultSchema(CamelSchema):
+    id: str
+    ruleKey: str
+    productId: str
+    componentName: str
+    category: str
+    findingType: str
+    fieldName: str
+    validationStatus: str
+    severity: str
+    title: str
+    explanation: str
+    currentValue: str | None = None
+    competingValues: list[ValidationCompetingValueSchema] = []
+    evidenceRefs: list[ValidationEvidenceRefSchema] = []
+    resolutionStatus: str
+    resolvedValue: str | None = None
+    resolvedBy: str | None = None
+    resolvedAt: str | None = None
+    resolutionNote: str | None = None
+    auditHistory: list[ValidationAuditEntrySchema] = []
+    createdAt: str
+    updatedAt: str
+
+
+class ValidationSummarySchema(CamelSchema):
+    productId: str
+    productName: str
+    totalFindings: int
+    openIssuesCount: int
+    resolvedCount: int
+    statusCounts: dict[str, int]
+    lastValidatedAt: str
+
+
+class ValidationReportSchema(CamelSchema):
+    summary: ValidationSummarySchema
+    findings: list[ValidationResultSchema]
+
+
+class ValidationResolvePayload(CamelSchema):
+    status: str = "RESOLVED"
+    selectedValue: str | None = None
+    selectedFieldId: str | None = None
+    justification: str | None = None
+    resolvedBy: str = "Workspace Reviewer"

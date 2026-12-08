@@ -9,6 +9,7 @@ import { OverviewPage } from '@/pages/workspace/OverviewPage';
 import { ProductsPage } from '@/pages/workspace/ProductsPage';
 import { ProductDetailPage } from '@/pages/workspace/ProductDetailPage';
 import { DocumentsPage } from '@/pages/workspace/DocumentsPage';
+import { ValidationPage } from '@/pages/workspace/ValidationPage';
 import { ComplianceAssessmentPage } from '@/pages/workspace/ComplianceAssessmentPage';
 import { RecommendationsPage } from '@/pages/workspace/RecommendationsPage';
 import { SettingsPage } from '@/pages/workspace/SettingsPage';
@@ -37,6 +38,7 @@ export function App() {
                   <Route path="products" element={<ProductsPage />} />
                   <Route path="products/:productId" element={<ProductDetailPage />} />
                   <Route path="documents" element={<DocumentsPage />} />
+                  <Route path="validation" element={<ValidationPage />} />
                   <Route path="assessment" element={<ComplianceAssessmentPage />} />
                   <Route path="recommendations" element={<RecommendationsPage />} />
                   <Route path="settings" element={<SettingsPage />} />
