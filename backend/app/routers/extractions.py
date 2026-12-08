@@ -55,6 +55,7 @@ def serialize_extraction(ext: ExtractionRecordModel) -> ExtractionRecordSchema:
             ExtractedFieldSchema(
                 id=f.id,
                 extractionId=f.extraction_id,
+                documentId=ext.document_id,
                 componentName=f.component_name,
                 fieldName=f.field_name,
                 fieldLabel=f.field_label,

@@ -116,6 +116,7 @@ class AuditEntrySchema(CamelSchema):
 class ExtractedFieldSchema(CamelSchema):
     id: str
     extractionId: str
+    documentId: str
     componentName: str
     fieldName: str
     fieldLabel: str

@@ -116,6 +116,7 @@ export interface AuditEntry {
 export interface ExtractedField {
   id: string;
   extractionId: string;
+  documentId?: string;
   componentName: string;
   fieldName: string;
   fieldLabel: string;

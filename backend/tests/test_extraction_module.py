@@ -170,6 +170,7 @@ def test_text_pdf_extraction_and_human_review_workflow(client):
     assert ext["summary"]["ocrUsed"] is False
 
     by_key = {(f["componentName"], f["fieldName"]): f for f in ext["fields"]}
+    assert all(f["documentId"] == doc["id"] for f in ext["fields"])
     assert by_key[("Document / Product Level", "supplier_name")]["currentValue"] == "EcoPoly Resin GmbH"
     assert by_key[("Document / Product Level", "declaration_date")]["normalizedValue"] == "2026-03-15"
     assert (

@@ -696,6 +696,8 @@ def _extract_from_lines(
             for seg in segments:
                 kv_match = re.match(r"^([^:=]{2,60})\s*[:=]\s*(.+)$", seg)
                 if not kv_match:
+                    kv_match = re.match(r"^([A-Za-z0-9 %/()_]{2,50})\s+[-—]\s+(.+)$", seg)
+                if not kv_match:
                     continue
                 raw_key, raw_val = kv_match.group(1).strip(), kv_match.group(2).strip()
                 matched = _match_field_key(raw_key)
