@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-main: #F8FAF8;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-muted: #EFF5F0;
+
+  --accent-primary: #15803D;
+  --accent-primary-fg: #FFFFFF;
+  --accent-secondary: #22A06B;
+  --accent-secondary-fg: #FFFFFF;
+  --accent-soft: #DCFCE7;
+
+  --text-primary: #17251C;
+  --text-secondary: #64748B;
+
+  --border-default: #E5EAE6;
+
+  --status-warning: #D97706;
+  --status-warning-soft: #FEF3C7;
+  --status-error: #DC2626;
+  --status-error-soft: #FEE2E2;
+  --status-neutral: #64748B;
+  --status-neutral-soft: #F1F5F9;
+  --status-info: #0284C7;
+  --status-info-soft: #E0F2FE;
+
+  --chart-pass: #15803D;
+  --chart-fail: #DC2626;
+  --chart-unknown: #D97706;
+  --chart-conflict: #7C3AED;
+  --chart-na: #94A3B8;
+}
+
+.dark {
+  --bg-main: #0B120E;
+  --bg-surface: #121C16;
+  --bg-elevated: #19261E;
+  --bg-muted: #16221B;
+
+  --accent-primary: #4ADE80;
+  --accent-primary-fg: #052E16;
+  --accent-secondary: #86EFAC;
+  --accent-secondary-fg: #052E16;
+  --accent-soft: #14532D;
+
+  --text-primary: #F0FDF4;
+  --text-secondary: #A3B5A8;
+
+  --border-default: #26382D;
+
+  --status-warning: #FBBF24;
+  --status-warning-soft: #422006;
+  --status-error: #F87171;
+  --status-error-soft: #450A0A;
+  --status-neutral: #94A3B8;
+  --status-neutral-soft: #1E293B;
+  --status-info: #38BDF8;
+  --status-info-soft: #0C4A6E;
+
+  --chart-pass: #4ADE80;
+  --chart-fail: #F87171;
+  --chart-unknown: #FBBF24;
+  --chart-conflict: #A78BFA;
+  --chart-na: #64748B;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}

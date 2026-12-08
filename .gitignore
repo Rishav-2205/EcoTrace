@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Builds
+dist/
+build/
+
+# Environment variables & credentials
+.env
+.env.local
+.env.*.local
+backend/.env
+*.json.bak
+*service-account*.json
+
+# Python / FastAPI / SQLite / Storage
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+backend/ecotrace.db
+backend/ecotrace.db-*
+backend/storage/
+*.db
+*.sqlite
+*.sqlite3
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
